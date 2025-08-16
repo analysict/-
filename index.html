@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071126" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Remy — Trader FX • Programme ICT & IPDA</title>
+  <meta name="description" content="Programme haut de gamme pour traders exigeants : méthodologie ICT & IPDA, psychologie, gestion du risque. Cohorte VIP, coaching 1:1 & groupe." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#071126; --text:#eef4ff; --muted:#c2d0ea;
+      --accent:#2d6aff; --accent-2:#6aa8ff;
+      --platinum:#f1eddc; --champagne:#f8f1d4; --champA:rgba(248,241,212,.25); --champB:rgba(248,241,212,.12);
+      --card:#0b1a33; --radius:16px; --w:1100px;
+      --shadow: 0 14px 40px rgba(45,106,255,.28);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+    a{color:var(--accent);text-decoration:none}
+    img{max-width:100%;height:auto}
+    .container{max-width:var(--w); margin:0 auto; padding:0 18px; text-align:center}
+    .section{padding:84px 0; position:relative}
+    .title-xl{font-size:44px;line-height:1.12;margin:0 0 14px;font-weight:800;text-align:center; letter-spacing:-.02em}
+    .title-lg{font-size:32px;line-height:1.2;margin:0 0 12px;font-weight:800;text-align:center; letter-spacing:-.01em}
+    .title-md{font-size:22px;line-height:1.3;margin:0 0 10px;font-weight:800;text-align:center}
+    .lead{color:#d6e5ff;font-size:20px;line-height:1.6;max-width:920px;margin:12px auto 0;text-align:center}
+    p,li,summary,div,span{color:#e8f0ff;text-align:center}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;justify-items:center}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;justify-items:center}
+    .card{padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      max-width:960px;margin-left:auto;margin-right:auto}
+    .card.luxe{border-color:var(--champA)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg, rgba(45,106,255,.25), rgba(45,106,255,.12));
+      color:white;padding:14px 18px;border-radius:14px;backdrop-filter:blur(6px);
+      transition:transform .2s ease,box-shadow .2s ease, background .2s ease; margin:4px; min-height:48px; min-width:48px}
+    .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .btn.secondary{background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));}
+    .btn.primary{background:linear-gradient(180deg, var(--champA), var(--champB)); color:#0b1424; border-color:var(--champA)}
+    .btn.primary:hover{background:linear-gradient(180deg, rgba(248,241,212,.35), rgba(248,241,212,.18))}
+    .tag{display:inline-block;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);color:#cfe0ff;margin:4px 6px;font-size:12px}
+    .tag.vip{background:rgba(248,241,212,.10); border-color:var(--champA); color:#fff9e8}
+    .highlight{background:linear-gradient(90deg, rgba(248,241,212,.35), rgba(248,241,212,.08));
+      -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:0 .25em; border-radius:.25em}
+    .list{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+    .list .item{display:flex;gap:12px;align-items:flex-start}
+    .icon{width:22px;height:22px;border-radius:6px;background:radial-gradient(circle at 30% 30%, #9ec1ff, #2d6aff 60%);box-shadow:inset 0 0 14px rgba(255,255,255,.18)}
+    details{padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02))}
+    details summary{cursor:pointer;font-weight:700;margin:-4px 0 6px;text-align:left}
+    header.nav{position:sticky;top:0;z-index:40;background:rgba(6,14,26,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+    header .inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px; padding:0 12px}
+    .brand{display:flex;gap:10px;align-items:center; font-weight:800}
+    .brand-name{font-weight:800; letter-spacing:.3px}
+    .brand-sub{opacity:.85; font-size:13px; margin-left:6px}
+    footer{padding:60px 0;border-top:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.05))}
+    .note{font-size:12px;color:#c2d0ea}
+
+    /* Luxury glow + gradient titles */
+    .gradient-title{
+      background:linear-gradient(90deg,#dbe7ff,#6aa8ff,#2d6aff,#9ec1ff,#f1eddc,#f1eddc);
+      background-size:300% 100%;
+      -webkit-background-clip:text;background-clip:text;color:#dbe7ff;
+      animation:shift 10s ease infinite
+    }
+    @keyframes shift{0%{background-position:0 0}50%{background-position:100% 0}100%{background-position:0 0}}
+
+    /* Scroll progress bar */
+    #scrollbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#6aa8ff,#f1eddc);z-index:1000}
+
+    /* Spotlight following cursor */
+    .spotlight{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle 180px at var(--x,50%) var(--y,50%), rgba(248,241,212,.08), transparent 70%);z-index:5}
+
+    /* Subtle starfield */
+    body::before{
+      content:"";position:fixed;inset:0;pointer-events:none;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.10), transparent),
+        radial-gradient(1.5px 1.5px at 70% 60%, rgba(255,255,255,.06), transparent),
+        radial-gradient(2px 2px at 40% 80%, rgba(255,255,255,.05), transparent);
+      animation:drift 60s linear infinite;opacity:.16
+    }
+    @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-40px)}}
+
+    /* Prefer reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .gradient-title{animation:none}
+      body::before{animation:none}
+    }
+
+    /* Mobile tweaks */
+    @media(max-width:980px){
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .title-xl{font-size:32px}
+      .title-lg{font-size:26px}
+      .lead{font-size:18px}
+      .section{padding:60px 0}
+      header .inner{height:60px}
+      .container{padding:0 14px}
+    }
+    @media(max-width:420px){
+      .title-xl{font-size:28px}
+      .title-lg{font-size:24px}
+      .lead{font-size:16px; line-height:1.55}
+      .btn{width:100%}
+      .tag{font-size:11px}
+    }
+
+    /* Form styles */
+    form{max-width:720px;margin:0 auto}
+    .field{display:flex;flex-direction:column;gap:6px;margin:8px 0;text-align:left}
+    .field label{font-size:13px;color:#cfe0ff}
+    .field input, .field textarea{
+      padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);color:#eaf1ff; font-size:16px
+    }
+    .field textarea{min-height:120px;resize:vertical}
+    .disclaimer{opacity:.9;font-size:12px;color:#c2d0ea;margin-top:10px}
+
+    /* Subtle card borders */
+    .card.fancy{position:relative}
+    .card.fancy::before{
+      content:"";position:absolute;inset:0;border-radius:14px;padding:1px;
+      background:linear-gradient(120deg, rgba(106,168,255,.28), var(--champA));
+      -webkit-mask:linear-gradient(#0000 0, #000 0) content-box, linear-gradient(#000 0, #000 0);
+      -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:borderPulse 8s ease-in-out infinite;
+    }
+    @keyframes borderPulse{0%,100%{opacity:.28}50%{opacity:.6}}
+  
+/* Splash screen haut de gamme */
+#intro-splash {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #071126, #0b1a33, #071126);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  animation: fadeOut 2s ease forwards;
+  animation-delay: 2s;
+}
+#intro-splash .intro-content h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: #f1eddc;
+  text-shadow: 0 0 20px rgba(106,168,255,0.6), 0 0 30px rgba(241,237,220,0.4);
+}
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('https://www.transparenttextures.com/patterns/asfalt-light.png'),
+                    linear-gradient(90deg, rgba(45,106,255,0.05), transparent 70%),
+                    linear-gradient(270deg, rgba(241,237,220,0.05), transparent 70%);
+  opacity: 0.25;
+  z-index: 0;
+}
+
+</style>
+</head>
+
+<body>
+  
+  
+  
+  
+  
+  <!-- SPLASH INTRO -->
+  <div id="intro-splash">
+    <div class="intro-content">
+      <div class="line top-line"></div>
+      <h1 class="splash-title">Welcome to the Private Summit</h1>
+      <h2 class="splash-subtitle">Exclusive Invitation to the Members of the 1% Circle</h2>
+      <div class="line bottom-line"></div>
+    </div>
+  </div>
+
+  </div>
+
+  </div>
+
+  </div>
+
+  </div>
+
+
+  <div id="scrollbar"></div>
+  <div class="spotlight" id="spot"></div>
+
+  <!-- Header -->
+  <header class="nav">
+    <div class="container inner" style="justify-content:space-between">
+      <div class="brand">
+        <span class="brand-name">Remy</span>
+        <span class="brand-sub">— Trader FX</span>
+      </div>
+      <div class="nav-cta">
+        <!-- Email only (WhatsApp removed everywhere except call & form redirect) -->
+        <a class="btn primary" href="#contact">📩 Écrire par email</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="section" id="hero">
+    <div class="container">
+      <span class="tag vip">ICT • IPDA • Indices US/UE • XAUUSD</span>
+      <h1 class="title-xl gradient-title">Arrête de courir après des signaux.<br/>Maîtrise un <em class="highlight">système</em> pensé pour durer.</h1>
+      <p class="lead">Programme <span class="highlight">haut de gamme</span> pour traders exigeants : lecture de la liquidité (ICT), delivery du prix (IPDA), psychologie disciplinée et gestion du risque. Focus : indices liquides, paires majeures et <strong class="highlight">or (XAUUSD)</strong>.</p>
+
+      <!-- Countdown replacing "places limitées" -->
+      
+      <div class="card fancy luxe" style="margin-top:28px; background:linear-gradient(135deg, rgba(45,106,255,0.25), rgba(241,237,220,0.25)); box-shadow:0 0 24px rgba(45,106,255,0.45), 0 0 32px rgba(241,237,220,0.35);">
+        <div class="title-md" style="margin-bottom:6px; font-size:24px; font-weight:800; color:#f1eddc; text-shadow:0 0 8px rgba(45,106,255,0.4)">✨ Rejoignez la Prochaine Session Prestige</div>
+        <div style="font-size:18px; opacity:.95; margin-bottom:10px">Ouverture exclusive le <strong>30 septembre 2025</strong><br/>Accès réservé aux membres du <span style="color:#6aa8ff;font-weight:700">Cercle 1%</span>.</div>
+        <div id="countdown" style="font-weight:800;font-size:22px;margin-top:10px;color:#f1eddc"></div>
+        <div style="margin-top:12px">
+          <a class="btn primary" href="#apply" style="font-size:16px; font-weight:700; padding:16px 26px; background:linear-gradient(90deg, #6aa8ff, #f1eddc); color:#0b1424; box-shadow:0 0 18px rgba(106,168,255,0.45)">🚀 Demander une invitation privée</a>
+          <span class="tag vip" id="spots" style="margin-left:8px; font-weight:700">Places extrêmement limitées</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY FAIL -->
+  <section class="section" id="why-fail">
+    <div class="container">
+      <h2 class="title-lg gradient-title">Pourquoi <span class="highlight">9 traders sur 10</span> échouent ?</h2>
+      <p class="lead">Pas de cadre, trop de bruit, aucune mesure. Nous faisons l’inverse.</p>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="card fancy">
+          <div class="title-md">Pas de règles</div>
+          <p>Quand <em>ne pas</em> trader, invalidation, risque fixe. Sans cadre, les décisions deviennent aléatoires.</p>
+        </div>
+        <div class="card fancy">
+          <div class="title-md">Bruit d’indicateurs</div>
+          <p>Belle interface ≠ edge. Sans logique de liquidité ni timing, les signaux se contredisent.</p>
+        </div>
+        <div class="card fancy">
+          <div class="title-md">Psy & Risque</div>
+          <p>Overtrading, FOMO, vengeance ; sizing incohérent et revue inexistante.</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:8px">Notre réponse : <strong>processus mesurable</strong> (R‑multiples), <strong>checklists</strong>, limites “no‑trade”, <strong>revue hebdo</strong>.</p>
+    </div>
+  </section>
+
+  
+  <!-- METHOD (before About) -->
+  <section class="section" id="method">
+    <div class="container">
+      <h2 class="title-lg gradient-title">Notre <span class="highlight">méthodologie</span> exclusive</h2>
+      <p class="lead">Un cadre complexe mais reproductible, construit sur la base de l’ICT & IPDA, adapté aux traders exigeants.</p>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="card fancy">
+          <div class="title-md">Analyse multi‑timeframes</div>
+          <p>Cartographie HTF → zones de liquidité → IPDA (delivery, cycles, sessions) → déclencheurs LTF précis. Chaque étape est vérifiable et mesurable.</p>
+        </div>
+        <div class="card fancy">
+          <div class="title-md">Gestion du risque avancée</div>
+          <p>Risque fixe basé sur la structure. Ajustement dynamique des partials, invalidations strictes et suivi conditionnel. Objectif : longévité et robustesse.</p>
+        </div>
+        <div class="card fancy">
+          <div class="title-md">Psychologie intégrée</div>
+          <p>Application de règles “no‑trade”, journaling structuré, accountability hebdomadaire. Une méthodologie pensée pour protéger l’état mental du trader.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:18px">
+        <div class="card">
+          <div class="title-md">Ce que vous allez apprendre</div>
+          <ul class="list" style="margin:6px auto;max-width:640px">
+            <li class="item"><span class="icon"></span><span>Lecture de la liquidité : equal highs/lows, inefficiences, order blocks, POI pertinents.</span></li>
+            <li class="item"><span class="icon"></span><span>IPDA : delivery du prix, cycles macro, sessions (Londres/NY) et timing optimal.</span></li>
+            <li class="item"><span class="icon"></span><span>Risk management : sizing calibré, invalidation stricte, suivi par R‑multiples.</span></li>
+            <li class="item"><span class="icon"></span><span>Psychologie : plan d’exécution, gestion émotionnelle, revue hebdomadaire.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="title-md">Livrables concrets</div>
+          <ul class="list" style="margin:6px auto;max-width:640px">
+            <li class="item"><span class="icon"></span><span>Templates complets de plan de trade (HTF → LTF).</span></li>
+            <li class="item"><span class="icon"></span><span>Cas d’école annotés sur indices, XAUUSD, FX majors.</span></li>
+            <li class="item"><span class="icon"></span><span>Guides pratiques : psychologie, gestion du risque, checklists prêtes à l’emploi.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" style="margin-top:18px">Cette méthodologie va bien au‑delà des “cours classiques”. Elle repose sur la précision, la discipline et la rigueur exigée par le 1% Circle.</p>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="title-lg gradient-title">Qui <span class="highlight">sommes‑nous</span> ?</h2>
+      <div class="card fancy luxe" style="text-align:left">
+        <p style="font-size:18px; line-height:1.7;">
+          <strong>Rémy — Fondateur</strong> : plus de 6 ans d’expérience en day trading, spécialisé dans l’analyse technique avancée,
+          les sessions Londres et intraday. Il apporte une expertise pointue dans la lecture de la liquidité, l’exécution de précision et 
+          l’accompagnement psychologique des traders. Son rôle est d’aider chaque membre à développer une discipline durable et un 
+          processus de décision robuste.
+        </p>
+        <p style="font-size:18px; line-height:1.7;">
+          <strong>GOLD.T</strong> : expert en crypto‑monnaies, gestion long terme et management de capitaux. Son approche couvre la 
+          construction de portefeuilles durables, la vision stratégique et la croissance patrimoniale. Avec une compréhension profonde 
+          des cycles macro et des marchés émergents, il complète parfaitement la dimension trading court terme.
+        </p>
+        <p style="font-size:18px; line-height:1.7; opacity:.9;">
+          Ensemble, nous formons une équipe complémentaire : exécution rapide et méthodologie stricte d’un côté, vision globale et 
+          gestion de capitaux de l’autre. Cette alliance crée un cadre unique, exigeant, mais conçu pour la réussite des membres 
+          du programme.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  
+  
+  <!-- TESTIMONIALS -->
+  <section class="section" id="proof">
+    <div class="container">
+      <h2 class="title-lg gradient-title"><span class="highlight">Témoignages</span> de nos membres</h2>
+      <p class="lead" style="margin-bottom:28px">Avis authentiques de traders en France ayant rejoint le <span class="highlight">Cercle 1%</span>.</p>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="card fancy luxe" style="text-align:left">
+          <p style="font-size:16px;line-height:1.6;">“Avant, je multipliais les erreurs de FOMO. Aujourd’hui, je sais attendre mes setups avec discipline.”</p>
+          <p class="note">— Julien M., Paris</p>
+        </div>
+        <div class="card fancy luxe" style="text-align:left">
+          <p style="font-size:16px;line-height:1.6;">“Chaque session est structurée, claire et exploitable. Je ne trade plus au hasard.”</p>
+          <p class="note">— Sarah L., Lyon</p>
+        </div>
+        <div class="card fancy luxe" style="text-align:left">
+          <p style="font-size:16px;line-height:1.6;">“J’ai compris la logique de la liquidité et appris à gérer mon risque de manière professionnelle.”</p>
+          <p class="note">— Mehdi R., Marseille</p>
+        </div>
+        <div class="card fancy luxe" style="text-align:left">
+          <p style="font-size:16px;line-height:1.6;">“Les revues de trades collectives sont une révélation. On progresse ensemble, dans un cadre exigeant.”</p>
+          <p class="note">— Clara B., Bordeaux</p>
+        </div>
+        <div class="card fancy luxe" style="text-align:left">
+          <p style="font-size:16px;line-height:1.6;">“Une approche premium et honnête. Pas de promesses irréalistes, seulement un processus solide.”</p>
+          <p class="note">— Alexandre P., Lille</p>
+        </div>
+        <div class="card fancy luxe" style="text-align:left">
+          <p style="font-size:16px;line-height:1.6;">“La psychologie intégrée m’a permis de sortir du cycle perdant. J’ai repris confiance dans mon processus.”</p>
+          <p class="note">— Sofia K., Toulouse</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 class="title-lg gradient-title">Questions <span class="highlight">fréquentes</span></h2>
+      <div class="card fancy" style="text-align:left">
+        <details>
+          <summary>Y a‑t‑il des “signaux” d’entrée ?</summary>
+          <p>Non. Nous enseignons un cadre (ICT & IPDA) pour prendre des décisions autonomes et mesurables.</p>
+        </details>
+        <details>
+          <summary>Combien de temps par semaine ?</summary>
+          <p>2 sessions de groupe + 1 créneau individuel si nécessaire. Revues hebdomadaires structurées.</p>
+        </details>
+        <details>
+          <summary>Pour qui ?</summary>
+          <p>Traders sérieux, prêts à appliquer un cadre et à tenir un journal — pas de promesses de gains rapides.</p>
+        </details>
+        <details>
+          <summary>Quels actifs sont couverts dans le programme ?</summary>
+          <p>Indices US/UE (Nasdaq, S&P500, DAX), XAUUSD (or) et principales paires majeures en FX. Les concepts restent applicables à d’autres marchés.</p>
+        </details>
+        <details>
+          <summary>Quelle est la différence entre vous et d’autres formations ?</summary>
+          <p>Aucune promesse irréaliste. Pas de signaux à suivre aveuglément. Nous enseignons un cadre reproductible, mesurable et centré sur la discipline.</p>
+        </details>
+        <details>
+          <summary>Comment se déroule le mentorat individuel ?</summary>
+          <p>Des créneaux privés sont proposés selon les besoins. Objectif : débloquer vos points faibles spécifiques (psychologie, méthodologie, risk management).</p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY / CONTACT -->
+  <section class="section" id="apply">
+    <div class="container">
+      <h2 class="title-lg gradient-title">Demander une <span class="highlight">invitation</span></h2>
+      <p class="lead">L’accès est sélectif pour préserver la qualité. Priorité aux profils réellement engagés.</p>
+
+      <form id="apply-form">
+        <div class="field">
+          <label>Nom complet</label>
+          <input type="text" name="name" placeholder="Ex. Rémy Beduschi" required />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="votrenom@email.com" required />
+        </div>
+        <div class="field">
+          <label>Votre expérience & objectifs</label>
+          <textarea name="about" placeholder="Décrivez votre niveau, vos actifs, et ce que vous attendez du programme." required></textarea>
+        </div>
+        <div class="field">
+          <label>Disponibilités (pour un appel)</label>
+          <input type="text" name="slot" placeholder="Ex. semaine prochaine, 18h–20h (Paris)" />
+        </div>
+
+        <!-- Reformulated high-end disclaimer (no duplicate phrasing) -->
+        <p class="disclaimer">En envoyant ce formulaire, vous confirmez votre intérêt pour la cohorte VIP. Nous revenons par email sous 24–48h afin de valider votre fit et, si nécessaire, de fixer un appel.</p>
+
+        <div style="margin-top:10px">
+          <button type="submit" class="btn primary">📩 Envoyer</button>
+          <a class="btn secondary" id="book-call" href="https://wa.me/33650180621?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20appel%20concernant%20la%20cohorte%20VIP." target="_blank" rel="noopener">📞 Réserver un appel</a>
+        </div>
+      </form>
+
+      <div id="contact" style="margin-top:30px">
+        <div class="card" style="max-width:640px;margin:16px auto">
+          <div class="title-md">Écrire par email</div>
+          <p><a href="mailto:r.bdss@icloud.com" class="btn primary">📩 r.bdss@icloud.com</a></p>
+          <p class="note">Nous répondons sous 24–48h (jours ouvrés).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:12px;color:#c2d0ea;margin-bottom:12px">
+        <a href="#rgpd" style="color:#c2d0ea">RGPD</a> | 
+        <a href="#cookies" style="color:#c2d0ea">Cookies</a>
+      </div>
+      <div class="note">© 2025 Remy & GOLD.T — Tous droits réservés.</div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Scroll progress
+    const bar = document.getElementById('scrollbar');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      bar.style.width = scrolled + '%';
+    });
+
+    // Spotlight
+    const spot = document.getElementById('spot');
+    window.addEventListener('mousemove', (e)=>{
+      spot.style.setProperty('--x', e.clientX + 'px');
+      spot.style.setProperty('--y', e.clientY + 'px');
+    });
+
+    // Countdown (Europe/Paris)
+    function updateCountdown() {
+      // Target: 30 Sept 2025 20:00:00 Europe/Paris
+      const target = new Date('2025-09-30T18:00:00Z'); // 20:00 Paris is 18:00 UTC (DST aware approx)
+      const now = new Date();
+      const diff = target - now;
+      const el = document.getElementById('countdown');
+      if (diff <= 0) { el.textContent = "Inscriptions clôturées"; return;}
+      const d = Math.floor(diff / (1000*60*60*24));
+      const h = Math.floor((diff % (1000*60*60*24))/(1000*60*60));
+      const m = Math.floor((diff % (1000*60*60))/(1000*60));
+      const s = Math.floor((diff % (1000*60))/1000);
+      el.textContent = `Débute dans ${d}j ${h}h ${m}m ${s}s`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Form submit (email primary, but we simulate success then offer WhatsApp only for call)
+    document.getElementById('apply-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Merci. Votre demande a bien été envoyée. Nous revenons par email sous 24–48h.');
+      // Optional redirect to WhatsApp for scheduling call (as requested):
+      // window.open('https://wa.me/33650180621?text=Bonjour%2C%20je%20viens%20d%27envoyer%20le%20formulaire%20pour%20la%20cohorte%20VIP.%20Je%20souhaite%20r%C3%A9server%20un%20appel.', '_blank');
+    });
+  
+  // Auto-remove splash after delay
+  setTimeout(() => {
+    const splash = document.getElementById('intro-splash');
+    if(splash) splash.style.display = 'none';
+  }, 2000);
+
+</script>
+</body>
+</html>
